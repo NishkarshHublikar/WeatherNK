@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NK— Weather Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated weather background canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Theme toggle -->
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+    <span class="theme-icon">☀️</span>
+  </button>
+
+  <div class="app">
+
+    <!-- Brand -->
+    <header class="brand">
+      <h1>NK</h1>
+      <span class="tagline">Weather Forecast</span>
+    </header>
+
+    <!-- Search -->
+    <div class="search-row">
+      <input id="cityInput" type="text" placeholder="Enter a city…" autocomplete="off" />
+      <button class="btn btn-locate" id="locateBtn" title="Use my location">📍</button>
+      <button class="btn btn-search" id="searchBtn">Search</button>
+    </div>
+
+    <!-- Unit toggle -->
+    <div class="unit-toggle">
+      <button class="unit-btn active" id="btnC">°C</button>
+      <button class="unit-btn" id="btnF">°F</button>
+    </div>
+
+    <!-- Error -->
+    <div class="error-msg" id="errorMsg"></div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Fetching the skies…</p>
+    </div>
+
+    <!-- Current weather card -->
+    <section class="weather-main" id="weatherMain">
+      <div class="main-top">
+        <div>
+          <div class="city-name" id="cityDisplay"></div>
+          <div class="condition" id="conditionDisplay"></div>
+        </div>
+        <div class="datetime">
+          <strong id="clockDisplay"></strong>
+          <span id="dateDisplay"></span>
+        </div>
+      </div>
+
+      <div class="temp-block">
+        <div class="weather-icon-big" id="iconDisplay"></div>
+        <div class="temp-info">
+          <div class="temp-main" id="tempDisplay"></div>
+          <div class="feels-like" id="feelsDisplay"></div>
+        </div>
+      </div>
+
+      <div class="stats-row" id="statsRow"></div>
+    </section>
+
+    <!-- Hourly forecast -->
+    <div class="section-label" id="hourlyLabel">Hourly Forecast</div>
+    <div class="hourly-scroll" id="hourlyScroll">
+      <div class="hourly-row" id="hourlyRow"></div>
+    </div>
+
+    <!-- 5-day forecast -->
+    <div class="section-label" id="forecastLabel">5-Day Outlook</div>
+    <div class="forecast-grid" id="forecastRow"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
